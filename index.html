@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Running Coach 4.0</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#182720;--mut:#66756c;--line:#e4ebe6;--g:#176b4b;--g2:#dff1e8;--dk:#142b25;--wb:#fff4e5;--wi:#8a4b0f;--red:#c94c4c;--in:#fbfcfb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1714;--card:#16231e;--ink:#e6efe9;--mut:#93a59b;--line:#25352e;--g:#3fbf8a;--g2:#1c3a2e;--dk:#0a1210;--wb:#3a2a14;--wi:#f0c48a;--in:#101b17;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1714;--card:#16231e;--ink:#e6efe9;--mut:#93a59b;--line:#25352e;--g:#3fbf8a;--g2:#1c3a2e;--dk:#0a1210;--wb:#3a2a14;--wi:#f0c48a;--in:#101b17;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:84px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:0 15px}
+header{background:var(--dk);color:#fff;padding:22px 18px 20px;border-radius:0 0 24px 24px;margin:0 -15px 6px}
+.brand{font-size:12px;letter-spacing:2px;font-weight:800;color:#b9d8c8}
+h1{font-size:25px;line-height:1.15;margin:14px 0 5px}header p{color:#c6d8ce;margin:0;font-size:13px}
+h2{font-size:17px;margin:22px 2px 10px}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .card{margin:0}
+.ml{font-size:12px;color:var(--mut)}.mv{font-size:23px;font-weight:800;letter-spacing:-.6px;margin:5px 0 1px}.mf{font-size:11px;color:var(--mut)}
+.view{display:none}.view.active{display:block}
+.btn{border:0;border-radius:12px;background:var(--g);color:#fff;padding:12px 15px;font-weight:700}.btn.ghost{background:var(--g2);color:var(--g)}.btn.danger{background:transparent;color:var(--red);border:1px solid var(--red)}.btn.full{width:100%}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:11px}.fld{display:flex;flex-direction:column;gap:5px}.fld.wide{grid-column:1/-1}
+.fld label{font-size:12px;font-weight:700;color:var(--mut)}
+.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--in);padding:11px;color:var(--ink);min-height:44px}
+.fld textarea{min-height:70px;resize:vertical}
+.fa{display:flex;gap:8px;margin-top:14px}.fa button{flex:1}
+.sec{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--g);margin:16px 0 8px;grid-column:1/-1}
+.coach{background:var(--dk);color:#fff;border:0}.coach h3{margin:2px 0 6px;font-size:18px}.coach p{margin:0;color:#d3e4da;font-size:14px}.coach .ml{color:#9fc4b0;letter-spacing:1px;font-weight:700}
+.alert{background:var(--wb);color:var(--wi);border-radius:14px;padding:12px;font-size:13px;margin-bottom:10px}
+.ins{border-left:3px solid var(--g);padding:4px 0 4px 11px;margin:9px 0;font-size:14px}
+.bar{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:var(--g);border-radius:99px}
+.wk{display:flex;align-items:center;gap:9px;font-size:12px;margin:7px 0}.wk i{width:46px;color:var(--mut);font-style:normal}.wk .bar{flex:1;margin:0}.wk b{width:58px;text-align:right}
+.run{display:flex;align-items:center;gap:11px}.rd{width:46px;height:49px;border-radius:12px;background:var(--g2);color:var(--g);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}.rd b{font-size:18px;line-height:1.1}
+.rm{flex:1;min-width:0}.rm small{color:var(--mut);font-size:11px;display:block}.rk{text-align:right;font-weight:800;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.chip{background:var(--g2);color:var(--g);border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700}.chip.w{background:var(--wb);color:var(--wi)}
+.note{font-size:12px;color:var(--mut)}.empty{text-align:center;padding:22px 10px;color:var(--mut);font-size:13px}
+.sm{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}.sm button{border:0;border-radius:9px;padding:7px 11px;background:var(--g2);color:var(--g);font-size:12px}
+canvas{width:100%;height:190px;display:block}
+ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:5px 0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+.ni{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nb{border:0;background:transparent;color:var(--mut);padding:6px 2px;border-radius:12px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}.nb span{font-size:19px}.nb.active{color:var(--g);background:var(--g2);font-weight:800}
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:var(--dk);color:#fff;padding:10px 15px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:20;padding:20px}.modal.on{display:flex}.mbox{background:var(--card);border-radius:18px;padding:20px;max-width:360px;width:100%}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#101827">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Running Coach">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+</head>
+<body>
+<div class="app">
+<header><div class="brand">RUNNING COACH · 4.0</div><h1>Cada treino conta.</h1><p id="sub"></p></header>
+
+<main>
+<section class="view active" id="home">
+ <h2>Treinador</h2>
+ <div id="alerts"></div>
+ <div class="card coach" id="coach"></div>
+ <div id="race"></div>
+ <h2>Seu desempenho</h2>
+ <div class="grid" id="stats"></div>
+ <h2>Carga semanal</h2>
+ <div class="panel" id="weekly"></div>
+ <h2>Últimos treinos</h2>
+ <div id="recent"></div>
+</section>
+
+<section class="view" id="register">
+ <h2 id="ft">Registrar treino</h2>
+ <div class="panel">
+ <form id="f"><input type="hidden" id="eid">
+  <div class="fg">
+   <div class="sec">O TREINO</div>
+   <div class="fld"><label for="date">Data *</label><input id="date" type="date" required></div>
+   <div class="fld"><label for="type">Tipo</label><select id="type"><option>Corrida leve</option><option>Corrida + caminhada</option><option>Caminhada</option><option>Corrida contínua</option><option>Intervalado</option><option>Longão</option><option>Recuperação</option><option>Prova</option></select></div>
+   <div class="fld"><label for="distance">Distância (km) *</label><input id="distance" type="text" inputmode="decimal" placeholder="Ex.: 5,00" required></div>
+   <div class="fld"><label for="duration">Tempo total *</label><input id="duration" type="text" inputmode="numeric" placeholder="MM:SS ou HH:MM:SS" required></div>
+   <div class="fld"><label for="walk">Pausas caminhando (min)</label><input id="walk" type="number" min="0" placeholder="0"></div>
+   <div class="fld"><label for="hr">FC média (bpm)</label><input id="hr" type="number" min="30" max="250" placeholder="Opcional"></div><div class="fld"><label for="hrmax">FC máxima (bpm)</label><input id="hrmax" type="number" min="30" max="250" placeholder="Opcional"></div>
+   <div class="sec">COMO O CORPO RESPONDEU</div>
+   <div class="fld"><label for="effort">Esforço percebido (1–10)</label><select id="effort"><option value="">Selecione</option><option value="1">1 · Muito leve</option><option value="2">2 · Leve</option><option value="3">3 · Leve</option><option value="4">4 · Moderado</option><option value="5">5 · Moderado</option><option value="6">6 · Um pouco forte</option><option value="7">7 · Forte</option><option value="8">8 · Muito forte</option><option value="9">9 · Quase máximo</option><option value="10">10 · Máximo</option></select></div>
+   <div class="fld"><label for="breath">Respiração</label><select id="breath"><option value="">Selecione</option><option>Confortável</option><option>Um pouco ofegante</option><option>Muito ofegante</option><option>Falta de ar</option></select></div>
+   <div class="fld"><label for="stitch">Pontada lateral</label><select id="stitch"><option>Não</option><option>Leve</option><option>Moderada</option><option>Forte</option></select></div>
+   <div class="fld"><label for="side">Lado</label><select id="side"><option value="">—</option><option>Direito</option><option>Esquerdo</option><option>Ambos</option></select></div>
+   <div class="fld wide"><label for="when">Quando a pontada apareceu</label><select id="when"><option value="">—</option><option>Nos primeiros minutos</option><option>No meio do treino</option><option>No final</option><option>Quando acelerei</option></select></div>
+   <div class="sec">CONTEXTO (ajuda a achar a causa)</div>
+   <div class="fld"><label for="meal">Última refeição</label><select id="meal"><option value="">Selecione</option><option>Jejum</option><option>Menos de 1h</option><option>1 a 2h</option><option>2 a 3h</option><option>Mais de 3h</option></select></div>
+   <div class="fld"><label for="warm">Aquecimento</label><select id="warm"><option value="">Selecione</option><option>Fiz</option><option>Não fiz</option></select></div>
+   <div class="fld"><label for="sleep">Sono na noite anterior</label><select id="sleep"><option value="">Selecione</option><option>Menos de 5h</option><option>5 a 6h</option><option>6 a 8h</option><option>Mais de 8h</option></select></div><div class="fld"><label for="hyd">Hidratação</label><select id="hyd"><option value="">Selecione</option><option>Pouca água</option><option>Normal</option><option>Mais que o habitual</option></select></div><div class="fld wide"><label for="notes">Observações</label><textarea id="notes" placeholder="Sono, calor, percurso, o que sentiu..."></textarea></div>
+  </div>
+  <div class="fa"><button class="btn" type="submit" id="sb">Salvar treino</button><button class="btn ghost" type="button" id="rb">Limpar</button></div>
+ </form>
+ <p class="note">Tempo: 40:00 = 40 min; 01:05:20 = 1h 5min 20s. O pace é calculado sozinho.</p>
+ </div>
+</section>
+
+<section class="view" id="history">
+ <h2>Histórico <span class="note" id="hc"></span></h2>
+ <div class="panel"><div class="fld"><label for="flt">Filtrar</label><select id="flt"><option value="">Todos os treinos</option><option value="stitch">Com pontada</option><option value="breath">Respiração pesada</option></select></div></div>
+ <div id="hl"></div>
+</section>
+
+<section class="view" id="evo">
+ <h2>Evolução dos 5 km</h2>
+ <div class="panel" id="goalc"></div>
+ <h2>Provas</h2><div class="panel" id="rcs"></div>
+ <div class="panel"><div class="fld"><label for="band">Comparar distâncias semelhantes</label><select id="band"><option value="all">Todas as corridas</option><option value="3">2,5 a 3,5 km</option><option value="5">4 a 6 km</option><option value="10">8 a 12 km</option></select></div><div class="ml" style="margin-top:10px">Pace por treino (mais alto = mais rápido)</div><canvas id="cv"></canvas><div class="ins" id="pi"></div></div>
+ <h2>O que seus dados mostram</h2>
+ <div class="panel" id="ins"></div>
+ <h2>Plano da semana</h2>
+ <div class="panel"><div class="fld"><label for="pwk">Semana do plano</label><select id="pwk"><option value="0">Semana 1</option><option value="1">Semana 2</option><option value="2">Semana 3</option><option value="3">Semana 4</option></select></div><div id="plan"></div></div>
+ <h2>Respiração e pontada</h2>
+ <div class="panel">
+  <b>Pontada lateral</b>
+  <ul class="t"><li>Aqueça 5 a 10 min caminhando e trotando bem leve.</li><li>Evite refeição grande nas 2 a 3 h antes e bebidas muito doces.</li><li>Quando vier: reduza o ritmo, respire fundo pela barriga e solte o ar com força quando o pé oposto à dor tocar o chão.</li></ul>
+  <b style="display:block;margin-top:12px">Respiração</b>
+  <ul class="t"><li>Corra em ritmo de conversa: se não dá para falar frases curtas, está rápido demais.</li><li>Inspire em 3 passos e expire em 2, pelo nariz e boca.</li><li>Comece mais devagar do que parece necessário e use pausas de caminhada planejadas.</li></ul>
+  <p class="note">Dor forte, que não passa ao parar, ou junto com dor no peito, tontura ou falta de ar intensa: pare e procure um médico.</p>
+ </div>
+ <h2>Perfil do corredor e meta dos 5 km</h2>
+ <div class="panel"><div class="fg">
+  <div class="fld"><label for="pb">Tempo inicial dos 5 km</label><input id="pb" placeholder="40:00"></div>
+  <div class="fld"><label for="pg">Meta para os 5 km</label><input id="pg" placeholder="35:00"></div>
+ <div class="fld"><label for="age">Idade</label><input id="age" type="number" min="13" max="100"></div><div class="fld"><label for="lvl">Nível</label><select id="lvl"><option value="">—</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></div><div class="fld wide"><label for="obj">Objetivo principal</label><select id="obj"><option value="">—</option><option>Melhorar meu tempo nos 5 km</option><option>Completar 5 km com conforto</option><option>Chegar aos 10 km</option><option>Saúde e condicionamento</option></select></div><div class="fld wide"><label for="days">Dias disponíveis para treinar</label><input id="days" placeholder="Ex.: Seg, Qua, Sáb"></div><div class="fld"><label for="mhr">FC máxima medida</label><input id="mhr" type="number" min="100" max="230" placeholder="Opcional"></div><div class="fld"><label for="rhr">FC de repouso</label><input id="rhr" type="number" min="30" max="120" placeholder="Opcional"></div></div><button class="btn full" style="margin-top:12px" id="sp">Salvar</button></div>
+ <h2>Backup</h2>
+ <div class="panel">
+  <p class="note">Os dados ficam neste navegador. Para guardar ou trazer treinos do painel antigo: gere o texto, copie e guarde; para restaurar, cole o texto (ou escolha o arquivo .json) e toque em Restaurar. Treinos já existentes são mantidos.</p>
+  <div class="fld"><textarea id="bk" placeholder="Cole aqui o backup"></textarea></div>
+  <input type="file" id="bf" accept=".json,application/json" style="margin-top:8px;max-width:100%">
+  <div class="fa"><button class="btn ghost" id="bg">Gerar backup</button><button class="btn" id="br">Restaurar</button></div>
+  <button class="btn danger full" style="margin-top:10px" id="ba">Apagar todos os registros</button>
+ </div>
+</section>
+</main>
+</div>
+
+<nav class="nav"><div class="ni">
+ <button class="nb active" data-v="home"><span>⌂</span>Início</button>
+ <button class="nb" data-v="register"><span>＋</span>Registrar</button>
+ <button class="nb" data-v="history"><span>▤</span>Histórico</button>
+ <button class="nb" data-v="evo"><span>↗</span>Evolução</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="mbox"><p id="mt"></p><div class="fa"><button class="btn ghost" id="mc">Cancelar</button><button class="btn" id="mo">Confirmar</button></div></div></div>
+
+<script>
+const $=id=>document.getElementById(id),K="rt2.runs",P="rt2.prof";
+const BR=["Confortável","Um pouco ofegante","Muito ofegante","Falta de ar"],ST=["Não","Leve","Moderada","Forte"];
+function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let runs=ld(K,[]),prof=Object.assign({base:"40:00",goal:"35:00"},ld(P,{})),cb=null;
+const p2=n=>String(n).padStart(2,"0"),f2=n=>n.toFixed(2).replace(".",",");
+const ymd=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()),today=()=>ymd(new Date()),pl=s=>new Date(s+"T12:00:00");
+function wk(s){const d=pl(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)}
+function parseDur(s){const p=String(s).trim().split(":").map(Number);if(p.some(x=>!Number.isFinite(x)||x<0)||p.length<2||p.length>3)return NaN;if(p.length===2)return p[1]>=60?NaN:p[0]*60+p[1];return p[1]>=60||p[2]>=60?NaN:p[0]*3600+p[1]*60+p[2]}
+function clock(s){s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?p2(h)+":":"")+p2(m)+":"+p2(s%60)}
+function dur(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+"h "+p2(m)+"min":m+"min "+p2(Math.round(s%60))+"s"}
+function pace(s){if(!Number.isFinite(s)||s<=0)return"--:--";let m=Math.floor(s/60),x=Math.round(s%60);if(x===60){m++;x=0}return m+":"+p2(x)}
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}
+function ask(m,fn){$("mt").textContent=m;cb=fn;$("modal").classList.add("on")}
+$("mc").onclick=()=>{$("modal").classList.remove("on");cb=null};
+$("mo").onclick=()=>{$("modal").classList.remove("on");const f=cb;cb=null;if(f)f()};
+const bi=r=>BR.indexOf(r.breath),si=r=>r.stitch?Math.max(0,ST.indexOf(r.stitch)):(/^Sim/.test(r.sidePain||"")?2:0);
+const rp=r=>r.seconds/r.distance;
+const asc=()=>[...runs].sort((a,b)=>a.date.localeCompare(b.date)||(a.created||0)-(b.created||0));
+function weeks(){const base=pl(wk(today())),m={};runs.forEach(r=>{const k=wk(r.date);m[k]=m[k]||{km:0,n:0};m[k].km+=r.distance;m[k].n++});const o=[];for(let i=5;i>=0;i--){const x=new Date(base);x.setDate(x.getDate()-7*i);const k=ymd(x),v=m[k]||{km:0,n:0};o.push({k,km:v.km,n:v.n})}return o}
+function refPace(){const a=asc().filter(isRun),r=a.filter(x=>x.distance>=3).slice(-3),s=r.length?r:a.slice(-1);return s.length?s.reduce((t,x)=>t+x.seconds,0)/s.reduce((t,x)=>t+x.distance,0):NaN}
+
+function coach(){
+ const a=asc(),al=[],last3Runs=a.filter(isRun).slice(-3);
+ if(!a.length)return{t:"Seu primeiro treino",b:"Faça 20 a 30 min em ritmo de conversa, alternando trote e caminhada se precisar. Depois registre a respiração e se teve pontada: com esses dados eu ajusto seus próximos treinos.",al};
+ const l=a[a.length-1],ap=refPace(),d=Math.floor((Date.now()-pl(l.date))/864e5),w=weeks(),cw=w[5].km,pw=w[4].km;
+ const kmIn=(x,y)=>runs.filter(r=>isRun(r)&&(()=>{const q=Math.round((pl(today())-pl(r.date))/864e5);return q>=x&&q<=y})()).reduce((t,r)=>t+r.distance,0),c7=kmIn(0,6),p7=kmIn(7,13);if(p7>0&&c7>p7*1.1)al.push("Nos últimos 7 dias você somou "+f2(c7)+" km de corrida, mais de 10% acima dos 7 dias anteriores ("+f2(p7)+" km). Caminhadas não entram nesta comparação. Aumentos rápidos de carga elevam o risco de lesão e de cansaço: observe a recuperação antes de subir de novo.");
+ if(d>=5)al.push("Faz "+d+" dias desde o último treino. Retome com calma.");
+ const rec=a.slice(-5),stR=rec.filter(r=>si(r)>0).length;
+ let t,b;
+ if(bi(l)>=3||si(l)>=3){t="Recuperação ativa";b="O último treino cobrou caro. Faça 25 min alternando 2 min de trote bem leve com 2 min de caminhada, sem olhar pace. Se a dor for forte ou persistir ao parar, procure um médico."}
+ else if(d>=5){t="Retomada leve";b="3 km em ritmo bem confortável ("+pace(ap+40)+"/km ou mais lento), com 1 min de caminhada a cada 8 min."}
+ else if(bi(l)>=2||si(l)>=2||rpeN(l)>=9){t="Corrida leve com pausas";b="4 km a "+pace(ap+30)+"/km ou mais lento, com 1 min de caminhada a cada 8 min. Foque em respirar fundo pela barriga."}
+ else if(l.type==="Intervalado"){t="Corrida leve de 5 km";b="Ritmo de conversa, por volta de "+pace(ap+20)+"/km. O objetivo é terminar sentindo que daria para continuar."}
+ else if(l.type==="Longão"||l.type==="Prova"){t="Recuperação";b="3 a 4 km bem leves, a "+pace(ap+40)+"/km ou mais lento, para absorver o treino anterior."}
+ else if(last3Runs.length<3||!last3Runs.every(r=>r.breath&&si(r)===0&&bi(r)<=1)){t="Corrida leve contínua";b="Faça 20 a 30 min em ritmo de conversa, sem buscar velocidade. Para liberar intervalados, preciso de 3 treinos consecutivos registrados com respiração confortável ou só um pouco ofegante e sem pontadas. Se algum dado não foi registrado, ele não conta como confirmação de treino sem sintomas."}else{t="Intervalado leve";b="5 min de caminhada/trote, depois 6 × (1 min um pouco mais forte, sem sprint, + 2 min leves) e 5 min soltando. Interrompa a parte forte se perder o controle da respiração ou sentir pontada."}
+ if(today()>="2026-12-02"&&today()<="2026-12-05"){t="Semana da prova";b="Até domingo, no máximo 20 a 30 min leves, sem forçar. Durma bem, beba água ao longo do dia e faça uma refeição leve 2 a 3 h antes da largada."}
+ if(stR>0)b+=" Antes de sair: aquecimento de 5 min e última refeição grande há 2 h ou mais.";
+ return{t,b,al}
+}
+function insights(){
+ const a=asc(),o=[];if(a.length<3)return["Registre pelo menos 3 treinos para eu começar a cruzar seus dados."];
+ const r=a.slice(-8),s=r.filter(x=>si(x)>0);
+ o.push(s.length?"Pontada em "+s.length+" dos últimos "+r.length+" treinos.":"Sem pontadas nos últimos "+r.length+" treinos. Bom sinal.");
+ const cmp=(fa,fb,la,lb,txt)=>{const A=r.filter(fa),B=r.filter(fb);if(A.length&&B.length){const x=A.filter(y=>si(y)>0).length/A.length,y=B.filter(z=>si(z)>0).length/B.length;if(x!==y)o.push(txt(x>y?la:lb))}};
+ cmp(x=>x.meal==="Menos de 1h"||x.meal==="1 a 2h",x=>["Mais de 2h","2 a 3h","Mais de 3h","Jejum"].includes(x.meal),"comer menos de 2 h antes","comer com 2 h ou mais de antecedência",v=>"Pontadas aparecem mais quando você treina depois de "+v+" (nos seus registros).");
+ cmp(x=>x.warm==="Não fiz",x=>x.warm==="Fiz","sem aquecimento","com aquecimento",v=>"Pontadas aparecem mais nos treinos "+v+".");
+ cmp(x=>x.sleep==="Menos de 5h"||x.sleep==="5 a 6h",x=>x.sleep==="6 a 8h"||x.sleep==="Mais de 8h","pouco sono (menos de 6 h)","sono adequado",v=>"Pontadas aparecem mais nos treinos com "+v+".");cmp(x=>x.hyd==="Pouca água",x=>x.hyd==="Normal"||x.hyd==="Mais que o habitual","pouca hidratação","hidratação normal",v=>"Pontadas aparecem mais nos treinos com "+v+".");const hr8=r.filter(x=>rpeN(x)>=8).length;if(hr8>=2)o.push(hr8+" dos últimos "+r.length+" treinos tiveram esforço 8/10 ou mais. Alterne com dias leves para recuperar.");const mh=Number(prof.mhr);if(mh>0){const hz=r.filter(x=>x.hr&&x.type!=="Intervalado"&&x.type!=="Prova"&&x.hr>mh*.85);if(hz.length)o.push("FC média acima de 85% da sua FC máxima em "+hz.length+" treino(s) que não eram intensos: provável ritmo forte demais.")}const hv=r.filter(x=>bi(x)>=2).length;if(hv)o.push("Respiração pesada (muito ofegante ou falta de ar) em "+hv+" dos últimos "+r.length+" treinos.");
+ const c=r.filter(x=>isRun(x)&&x.breath&&bi(x)===0&&x.distance>=3),h=r.filter(x=>isRun(x)&&x.breath&&bi(x)>=1&&x.distance>=3);
+ if(c.length&&h.length){const pc=c.reduce((t,x)=>t+x.seconds,0)/c.reduce((t,x)=>t+x.distance,0),ph=h.reduce((t,x)=>t+x.seconds,0)/h.reduce((t,x)=>t+x.distance,0);if(ph<pc)o.push("Você respira confortável a "+pace(pc)+"/km e fica ofegante a "+pace(ph)+"/km: esse é o seu ritmo-limite hoje. Treine leve perto do primeiro.")}
+ const L=a.filter(x=>isRun(x)&&x.distance>=3);if(L.length>=6){const f=L.slice(0,3).reduce((t,x)=>t+rp(x),0)/3,e=L.slice(-3).reduce((t,x)=>t+rp(x),0)/3,df=Math.round(f-e);o.push(df>0?"Seu pace melhorou "+df+" s/km comparando os primeiros e os últimos treinos.":"Seu pace está estável desde o início. Com o intervalado leve, ele tende a cair.")}
+ return o
+}
+function renderHome(){
+ const a=asc(),km=runs.reduce((t,r)=>t+r.distance,0),sec=runs.reduce((t,r)=>t+r.seconds,0),ap=refPace(),w=weeks(),c=coach();
+ let sk=0,wi=w[5].n?5:4;while(wi>=0&&w[wi].n){sk++;wi--}$("sub").textContent=runs.length+" atividade(s) · semana atual: "+f2(w[5].km)+" km no total (corrida + caminhada) · "+sk+" semana(s) seguida(s) com atividade";
+ $("alerts").innerHTML=c.al.map(x=>'<div class="alert">'+esc(x)+"</div>").join("");
+ $("coach").innerHTML='<div class="ml">TREINO RECOMENDADO</div><h3>'+esc(c.t)+"</h3><p>"+esc(c.b)+"</p>";
+ const dr=Math.round((pl("2026-12-06")-pl(today()))/864e5);$("race").innerHTML=dr>=0?'<h2>Próxima prova</h2><div class="panel"><b>Corrida das Estações · Teresina</b><div class="note">Domingo, 06/12/2026 · '+(dr?"faltam "+dr+" dia(s)":"é hoje")+'</div><ul class="t"><li>Percurso com subidas: corra por esforço, não por pace.</li><li>Primeiro km mais calmo; nas subidas, passada curta; nas descidas, recupere o fôlego.</li><li>Última refeição leve 2 a 3 h antes e aquecimento de 5 a 10 min.</li><li>Pontada forte ou falta de ar intensa: reduza ou caminhe, e pare se não passar.</li></ul><p class="note">Tentar os 36:58 é válido, mas em percurso com subidas o mais provável é um tempo maior. Terminar bem já é um bom resultado.</p></div>':"";
+ $("stats").innerHTML=[["Distância total",f2(km)+" km","corridas + caminhadas"],["Tempo total",runs.length?dur(sec):"0min","em atividade"],["5 km estimado",Number.isFinite(ap)?clock(ap*5):"--:--","pelo seu ritmo recente"],["Treinos",runs.length,"registrados"]].map(x=>'<div class="card"><div class="ml">'+x[0]+'</div><div class="mv">'+x[1]+'</div><div class="mf">'+x[2]+"</div></div>").join("");
+ const mx=Math.max(1,...w.map(x=>x.km));
+ $("weekly").innerHTML=w.map(x=>{const d=pl(x.k);return'<div class="wk"><i>'+p2(d.getDate())+"/"+p2(d.getMonth()+1)+'</i><div class="bar"><span style="width:'+x.km/mx*100+'%"></span></div><b>'+f2(x.km)+" km</b></div>"}).join("")+'<p class="note">O gráfico mostra a distância total registrada (corridas + caminhadas). Semanas começam na segunda; a última linha está em andamento. O alerta de carga considera apenas corridas e compara os últimos 7 dias com os 7 anteriores.</p>';
+ const rc=[...a].reverse().slice(0,4);$("recent").innerHTML=rc.length?rc.map(r=>'<div class="panel">'+runH(r)+"</div>").join(""):'<div class="panel empty">Seu primeiro treino começa aqui.</div>'
+}
+function runH(r){const d=pl(r.date);return'<div class="run"><div class="rd"><b>'+d.getDate()+"</b>"+d.toLocaleDateString("pt-BR",{month:"short"}).replace(".","")+'</div><div class="rm"><strong>'+esc(r.type)+"</strong><small>"+dur(r.seconds)+" · pace "+pace(rp(r))+"/km"+(rpeN(r)?" · esforço "+rpeN(r)+"/10":"")+'</small></div><div class="rk">'+f2(r.distance)+" km</div></div>"}
+function renderHist(){
+ const f=$("flt").value;let a=[...asc()].reverse().filter(r=>!f||(f==="stitch"?si(r)>0:bi(r)>=2));
+ $("hc").textContent="· "+a.length;
+ $("hl").innerHTML=a.length?a.map(r=>{const ch=[];if(r.breath)ch.push('<span class="chip'+(bi(r)>=2?" w":"")+'">Respiração: '+esc(r.breath)+"</span>");if(si(r)>0)ch.push('<span class="chip w">Pontada '+esc(ST[si(r)].toLowerCase())+(r.side?" · "+esc(r.side):"")+(r.when?" · "+esc(r.when.toLowerCase()):"")+"</span>");if(r.meal)ch.push('<span class="chip">Refeição: '+esc(r.meal)+"</span>");if(r.warm)ch.push('<span class="chip">'+esc(r.warm==="Fiz"?"Com aquecimento":"Sem aquecimento")+"</span>");if(r.walk)ch.push('<span class="chip">'+r.walk+" min caminhando</span>");if(r.sleep)ch.push('<span class="chip">Sono: '+esc(r.sleep)+"</span>");if(r.hyd)ch.push('<span class="chip">Água: '+esc(r.hyd)+"</span>");if(r.hr)ch.push('<span class="chip">FC '+r.hr+" bpm</span>");
+  return'<div class="panel">'+runH(r)+'<div class="chips">'+ch.join("")+"</div>"+(r.notes?'<p class="note">'+esc(r.notes)+"</p>":"")+'<div class="sm"><button data-e="'+esc(r.id)+'">Editar</button><button data-d="'+esc(r.id)+'">Excluir</button></div></div>'}).join(""):'<div class="panel empty">Nenhum treino encontrado.</div>'
+}
+$("hl").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.e)editRun(b.dataset.e);if(b.dataset.d)ask("Excluir este treino?",()=>{runs=runs.filter(r=>r.id!==b.dataset.d);sv(K,runs);renderHist();renderHome();toast("Treino excluído.")})};
+function renderEvo(){
+ const ap=refPace(),base=parseDur(prof.base),goal=parseDur(prof.goal),cur=ap*5;
+ let h='<div class="ml">Do tempo inicial à meta</div>';
+ if(Number.isFinite(cur)&&base>goal){const pct=Math.max(0,Math.min(100,(base-cur)/(base-goal)*100));h+='<div class="mv">'+clock(cur)+' <span class="mf">estimado hoje</span></div><div class="bar"><span style="width:'+pct+'%"></span></div><div class="note">Início '+esc(prof.base)+" · meta "+esc(prof.goal)+" · "+pct.toFixed(0)+"% do caminho"+(cur>base?" (ainda acima do tempo inicial)":"")+"</div>"}
+ else h+='<div class="note">Registre treinos de 3 km ou mais e confira se os tempos inicial e meta estão preenchidos (inicial maior que a meta).</div>';
+ $("goalc").innerHTML=h;
+ $("ins").innerHTML=insights().map(x=>'<div class="ins">'+esc(x)+"</div>").join("");
+ const b=Number.isFinite(ap)?ap:480;
+ $("plan").innerHTML='<ul class="t"><li><b>Treino A, leve:</b> 4 a 5 km a '+pace(b+20)+"/km, ritmo de conversa.</li><li><b>Treino B, intervalado leve:</b> 6 × (1 min a "+pace(b-20)+"/km + 2 min leves), com aquecimento.</li><li><b>Treino C, mais longo:</b> 5 a 6 km a "+pace(b+30)+'/km, com pausas de caminhada se precisar.</li></ul><p class="note">3 treinos por semana, com 1 dia de descanso entre eles. A cada 2 a 3 semanas sem pontada ou falta de ar, reduza cerca de 15 a 20 s/km nos treinos A e C.</p>';
+ $("pb").value=prof.base;$("pg").value=prof.goal;$("age").value=prof.age||"";$("lvl").value=prof.lvl||"";$("obj").value=prof.obj||"";$("days").value=prof.days||"";$("mhr").value=prof.mhr||"";$("rhr").value=prof.rhr||"";plan2();raceList();drawChart()
+}
+function drawChart(){
+ const c=$("cv"),x=c.getContext("2d"),w=c.clientWidth,h=c.clientHeight,dp=window.devicePixelRatio||1;if(!w)return;c.width=w*dp;c.height=h*dp;x.scale(dp,dp);x.clearRect(0,0,w,h);
+ const cs=getComputedStyle(document.documentElement),g=cs.getPropertyValue("--g").trim(),m=cs.getPropertyValue("--mut").trim(),ln=cs.getPropertyValue("--line").trim();
+ const bd=$("band").value,R={3:[2.5,3.5],5:[4,6],10:[8,12]},a=asc().filter(r=>isRun(r)&&r.distance>=1&&(bd==="all"||(r.distance>=R[bd][0]&&r.distance<=R[bd][1]))).slice(-12);x.font="10px system-ui";x.textAlign="center";
+ $("pi").textContent=a.length<2?"Registre 2 corridas de distância parecida para comparar o pace.":(()=>{const df=Math.round(rp(a[0])-rp(a[a.length-1]));return df>=5?"Nesta faixa, seu pace melhorou "+df+" s/km entre o primeiro e o último treino. Confirme se esforço e terreno foram parecidos.":df<=-5?"Nesta faixa, o pace mais recente está "+(-df)+" s/km mais lento. Pode ser cansaço, calor ou subidas, e não necessariamente piora.":"Pace estável nesta faixa."})();if(a.length<2){x.fillStyle=m;x.font="12px system-ui";x.fillText("Registre 2 treinos ou mais para ver a curva",w/2,h/2);return}
+ const gp=parseDur(prof.goal)/5,v=a.map(rp);let lo=Math.min(...v,gp||1e9)-10,hi=Math.max(...v)+10;const pd={l:36,r:10,t:12,b:24},cw=w-pd.l-pd.r,ch=h-pd.t-pd.b,Y=s=>pd.t+(s-lo)/(hi-lo)*ch,X=i=>pd.l+i*cw/(a.length-1);
+ x.strokeStyle=ln;x.fillStyle=m;x.textAlign="left";for(let i=0;i<=3;i++){const s=lo+(hi-lo)*i/3,y=Y(s);x.beginPath();x.moveTo(pd.l,y);x.lineTo(w-pd.r,y);x.stroke();x.fillText(pace(s),0,y+3)}
+ if(gp>0){x.setLineDash([5,4]);x.strokeStyle=g;x.beginPath();x.moveTo(pd.l,Y(gp));x.lineTo(w-pd.r,Y(gp));x.stroke();x.setLineDash([])}
+ x.strokeStyle=g;x.lineWidth=2.5;x.beginPath();v.forEach((s,i)=>i?x.lineTo(X(i),Y(s)):x.moveTo(X(i),Y(s)));x.stroke();x.fillStyle=g;v.forEach((s,i)=>{x.beginPath();x.arc(X(i),Y(s),3.5,0,7);x.fill()});
+ x.fillStyle=m;x.textAlign="center";[0,a.length-1].forEach(i=>{const d=pl(a[i].date);x.fillText(p2(d.getDate())+"/"+p2(d.getMonth()+1),Math.min(Math.max(X(i),pd.l+14),w-16),h-7)})
+}
+const FD=["date","type","effort","breath","stitch","side","when","meal","warm","sleep","hyd","hrmax","notes"];
+function resetForm(){$("f").reset();$("eid").value="";$("date").value=today();$("ft").textContent="Registrar treino";$("sb").textContent="Salvar treino"}
+$("rb").onclick=resetForm;
+$("f").onsubmit=e=>{e.preventDefault();
+ const dist=Number($("distance").value.replace(",",".")),sec=parseDur($("duration").value);
+ if(!(dist>0)||!(sec>0)){toast("Confira distância e tempo.");return}
+ const id=$("eid").value||String(Date.now()),old=runs.find(r=>r.id===id),r={id,created:old?old.created:Date.now(),distance:dist,seconds:sec};
+ FD.forEach(k=>r[k]=$(k).value);r.hr=Number($("hr").value)||null;r.walk=Number($("walk").value)||0;
+ runs=old?runs.map(x=>x.id===id?r:x):[...runs,r];sv(K,runs);resetForm();showView("home");toast(old?"Treino atualizado!":"Treino salvo!")
+};
+function editRun(id){const r=runs.find(x=>x.id===id);if(!r)return;showView("register");$("eid").value=r.id;FD.forEach(k=>{if(r[k]!=null)$(k).value=r[k]});if(!r.stitch)$("stitch").value=ST[si(r)];$("distance").value=String(r.distance).replace(".",",");$("duration").value=clock(r.seconds);$("hr").value=r.hr||"";$("walk").value=r.walk||"";$("ft").textContent="Editar treino";$("sb").textContent="Salvar alterações"}
+function showView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===v));document.querySelectorAll(".nb").forEach(x=>x.classList.toggle("active",x.dataset.v===v));if(v==="register"&&!$("eid").value)$("date").value=today();window.scrollTo(0,0);if(v==="home")renderHome();if(v==="history")renderHist();if(v==="evo")renderEvo()}
+document.querySelectorAll(".nb").forEach(b=>b.onclick=()=>showView(b.dataset.v));
+$("flt").onchange=renderHist;
+$("sp").onclick=()=>{if(!(parseDur($("pb").value)>0)||!(parseDur($("pg").value)>0)){toast("Use o formato MM:SS, ex.: 40:00.");return}prof=Object.assign(prof,{base:$("pb").value.trim(),goal:$("pg").value.trim(),age:$("age").value,lvl:$("lvl").value,obj:$("obj").value,days:$("days").value.trim(),mhr:$("mhr").value,rhr:$("rhr").value});sv(P,prof);renderEvo();toast("Dados salvos!")};
+$("bg").onclick=()=>{const t=$("bk");t.value=JSON.stringify({app:"Running Coach",version:4,runs,activities:runs.map(toAct),prof},null,1);t.focus();t.select();toast("Copie o texto e guarde.")};
+$("bf").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$("bk").value=String(rd.result);toast("Arquivo lido. Toque em Restaurar.")};rd.readAsText(f);e.target.value=""};
+$("br").onclick=()=>{try{const d=JSON.parse($("bk").value),inc=(Array.isArray(d)?d:d.app==="Running Coach"?d.runs:d.activities||d.runs).map(norm);if(!Array.isArray(inc))throw 0;const ids=new Set(runs.map(r=>r.id));let n=0;inc.forEach(r=>{if(r&&r.date&&r.distance>0&&r.seconds>0&&!ids.has(r.id)&&!runs.some(q=>q.date===r.date&&q.distance===r.distance&&q.seconds===r.seconds)){runs.push(Object.assign({},r,{id:String(r.id||Date.now()+n),created:r.created||Date.now()}));n++}});if(d.prof&&d.prof.base&&d.prof.goal){prof=d.prof;sv(P,prof)}if(d.profile){const q=d.profile;prof=Object.assign(prof,{age:q.age||prof.age,lvl:q.level||prof.lvl,mhr:q.maxHR||prof.mhr,rhr:q.restHR||prof.rhr,days:(q.days||[]).join(", ")||prof.days});if(q.goal5>0&&q.goal5*60<parseDur(prof.base))prof.goal=clock(q.goal5*60);sv(P,prof)}sv(K,runs);renderEvo();renderHome();toast(n+" treino(s) importado(s).")}catch(e){toast("Não consegui ler esse backup.")}};
+$("ba").onclick=()=>{if(!runs.length){toast("Não há registros.");return}ask("Apagar todos os treinos deste navegador? Gere um backup antes se quiser guardá-los.",()=>{runs=[];sv(K,runs);renderHome();renderEvo();toast("Registros apagados.")})};
+window.addEventListener("resize",()=>{if($("evo").classList.contains("active"))drawChart()});
+const PL=[["Leve: 4 km em ritmo de conversa","Intervalado leve: 5 min aquecendo + 5 × (1 min mais forte + 2 min leves) + 5 min soltando","Leve: 5 km, com pausa de caminhada se precisar"],["Leve: 4 km","Intervalado leve: 6 × (1 min + 2 min leves)","Leve: 5 km"],["Leve: 5 km","Intervalado: 5 × (2 min + 2 min leves)","Leve: 5 a 6 km"],["Leve: 4 km (semana de ajuste)","Intervalado: 4 × (2 min + 2 min leves)","Teste: 5 km em esforço controlado"]];
+function plan2(){const ck=ld("rt2.plan",{}),w=Number($("pwk").value),ap=refPace(),b=Number.isFinite(ap)?ap:450;$("plan").innerHTML='<ul class="t" style="list-style:none;padding:0">'+PL[w].map((s,i)=>'<li><label><input type="checkbox" data-k="'+w+"-"+i+'"'+(ck[w+"-"+i]?" checked":"")+"> <b>"+["A","B","C"][i]+".</b> "+s+"</label></li>").join("")+'</ul><p class="note">Ritmos: leve perto de '+pace(b+20)+"/km (conversa); parte forte do intervalado perto de "+pace(b-15)+"/km. 3 treinos por semana, com descanso entre eles. Só avance de semana sem pontada forte nem falta de ar. Na semana de prova, só treinos leves. Força: 2 dias não consecutivos, com exercícios simples de pernas e tronco, sem chegar à exaustão."+(prof.days?" Seus dias disponíveis: "+esc(prof.days)+".":"")+"</p>"}
+$("pwk").onchange=plan2;$("plan").onchange=e=>{const k=e.target.dataset.k;if(!k)return;const c=ld("rt2.plan",{});c[k]=e.target.checked;sv("rt2.plan",c)};
+if(!ld("rt2.seed4",0)){runs=runs.filter(r=>r.id!=="prova-20261122");runs.push({id:"prova-20261122",created:1795305600000,date:"2026-11-22",type:"Prova",distance:5,seconds:2218,hr:null,walk:0,effort:"",breath:"Muito ofegante",stitch:"Moderada",side:"Ambos",when:"No meio do treino",meal:"",warm:"",sleep:"",hyd:"",notes:"Corrida do Supermercado Açaí, Teresina. Tempo oficial 40:04 (inclui a espera na largada); 1200º no geral e 518º de 1989 no público geral. Relato: muito ofegante; pontada nos dois lados por volta dos 2,5 km; caminhou cerca de 500 m e voltou a correr sem pontada."});sv(K,runs);sv("rt2.seed4",1)}
+const isRun=r=>r.type!=="Caminhada",EM={Leve:2,Moderado:5,Forte:7,"Muito forte":9},effN=x=>{const n=parseInt(x.effort)||parseInt(x.rpe)||EM[x.effort]||0;return n?String(n):""},rpeN=r=>parseInt(r.effort)||0;
+const MP={"Ofegante leve":"Um pouco ofegante","Logo no início":"Nos primeiros minutos","Ao acelerar":"Quando acelerei","Após alguns minutos":"No meio do treino","Até 1 hora antes":"Menos de 1h","1–2 horas antes":"1 a 2h","2–3 horas antes":"2 a 3h","Mais de 3 horas antes":"Mais de 3h","Em jejum":"Jejum","Não informado":"","Menos de 5 horas":"Menos de 5h","5–6 horas":"5 a 6h","6–8 horas":"6 a 8h","Mais de 8 horas":"Mais de 8h","Mais água que o habitual":"Mais que o habitual","Direita":"Direito","Esquerda":"Esquerdo","Não se aplica":""},m=v=>v==null?"":(MP[v]!==undefined?MP[v]:v);
+function norm(x){const p=x.pain,pl=Number(x.painLevel),ses={Intervalada:"Intervalado",Longa:"Longão","Recuperação":"Recuperação","Contínua":"Corrida contínua"};const type=x.type||(x.kind==="Corrida"?ses[x.session]||"Corrida leve":x.kind==="Esteira"?"Corrida leve":x.kind||"Corrida leve");return{id:String(x.id||Date.now()+Math.random()),created:x.created||Date.now(),date:x.date,type,distance:Number(x.distance??x.km),seconds:Number(x.seconds??x.sec),hr:Number(x.hr)||null,hrmax:x.hrmax||"",walk:Number(x.walk)||0,effort:effN(x),breath:m(x.breath),stitch:x.stitch||(p&&p!=="Não"?(pl>=7?"Forte":pl>=4?"Moderada":pl>=1?"Leve":"Moderada"):p?"Não":""),side:x.side||(p&&p!=="Não"&&p!=="Outro"?m(p):""),when:m(x.when||x.painWhen),meal:m(x.meal||x.food),warm:x.warm||"",sleep:m(x.sleep),hyd:m(x.hyd||x.hydration),notes:x.notes||""}}
+const IV=Object.fromEntries(Object.entries(MP).map(([k,v])=>[v,k])),iv=(v,e)=>v?(IV[v]||v):e;
+function toAct(r){const s=si(r),n=rpeN(r);return{id:r.id,date:r.date,kind:["Caminhada","Prova","Corrida + caminhada"].includes(r.type)?r.type:"Corrida",km:r.distance,sec:r.seconds,session:r.type==="Prova"?"Teste / prova":r.type==="Intervalado"?"Intervalada":r.type==="Longão"?"Longa":r.type==="Recuperação"?"Recuperação":r.type==="Corrida contínua"?"Contínua":"Leve / confortável",rpe:n||"",hr:r.hr||"",hrmax:r.hrmax||"",breath:iv(r.breath,"Confortável"),pain:s?(r.side==="Direito"?"Direita":r.side==="Esquerdo"?"Esquerda":r.side==="Ambos"?"Ambos":"Outro"):"Não",painLevel:[0,3,5,8][s],painWhen:iv(r.when,"Não se aplica"),food:iv(r.meal,"Não informado"),hydration:iv(r.hyd,"Não informado"),sleep:iv(r.sleep,"Não informado"),notes:r.notes||"",created:r.created}}
+function raceList(){const a=asc().filter(r=>r.type==="Prova").reverse(),pend=today()<="2026-12-06"&&!a.some(r=>r.date==="2026-12-06");$("rcs").innerHTML=(pend?'<div class="ins">Corrida das Estações · 06/12/2026 · aguardando resultado <button class="btn ghost" id="rr" style="padding:6px 10px;margin-left:6px">Registrar</button></div>':"")+(a.length?a.map(r=>runH(r)).join('<hr style="border:0;border-top:1px solid var(--line)">'):'<div class="empty">Nenhuma prova registrada.</div>')}
+$("rcs").onclick=e=>{if(e.target.id==="rr"){showView("register");$("date").value="2026-12-06";$("type").value="Prova"}};$("band").onchange=drawChart;
+runs.forEach(r=>{r.effort=effN(r)});sv(K,runs);
+$("date").value=today();renderHome();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => {
+      console.warn('Não foi possível ativar o modo offline:', err);
+    });
+  });
+}
+</script>
+
+</body>
+</html>

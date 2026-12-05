@@ -1,0 +1,39 @@
+# Running Coach — versão instalável (PWA)
+
+Esta pasta contém o Running Coach 4.1 corrigido, preparado para ser instalado no Android como aplicativo (PWA).
+
+## O que foi preparado
+- Ícone próprio para a tela inicial.
+- Abertura em modo aplicativo, sem a barra comum do navegador.
+- Manifesto PWA e registro de Service Worker.
+- Cache dos arquivos principais para abrir offline depois da primeira visita.
+- O código e as funções do treinador foram mantidos; foram adicionados apenas os recursos de instalação.
+
+## Importante sobre os dados
+O app guarda os registros no armazenamento local do navegador (`localStorage`). Ao mudar do arquivo HTML aberto localmente para um endereço HTTPS, o navegador pode tratar isso como um armazenamento diferente. **Antes de migrar, exporte um backup dos treinos na versão antiga.** Depois de abrir a versão publicada, use a opção de importar/restaurar backup para recuperar seus dados.
+
+Não limpe os dados do Chrome nem apague a versão antiga até confirmar que o histórico foi importado corretamente.
+
+## Como publicar gratuitamente
+O PWA precisa estar em um endereço HTTPS. Uma opção gratuita é o GitHub Pages:
+
+1. Entre em https://github.com e crie uma conta, se ainda não tiver.
+2. Crie um repositório novo, por exemplo `running-coach`.
+3. Envie todos os arquivos desta pasta para a raiz do repositório, mantendo a pasta `icons`.
+4. No repositório, abra **Settings → Pages**.
+5. Em **Build and deployment**, escolha **Deploy from a branch**, selecione `main` e `/ (root)`, e salve.
+6. Aguarde a publicação. O GitHub fornecerá um endereço HTTPS para o site.
+
+Também é possível usar outro serviço de hospedagem estática que forneça HTTPS. Não publique o backup pessoal dos treinos no repositório.
+
+## Como instalar no Android
+1. Abra o endereço HTTPS publicado no Google Chrome.
+2. Abra o menu ⋮.
+3. Toque em **Instalar app** ou **Adicionar à tela inicial** (o texto pode variar).
+4. Confirme. O Running Coach aparecerá como ícone na tela inicial.
+
+## Funcionamento offline
+Depois de abrir uma vez com internet e o cache ser instalado, a interface principal poderá abrir offline. Recursos que dependam de internet, se houver, continuarão indisponíveis sem conexão.
+
+## Atualizações
+Quando houver uma nova versão, os arquivos publicados serão atualizados. O Service Worker poderá manter a versão anterior em cache até o navegador ativar a nova versão; fechar e abrir novamente o app normalmente conclui a atualização.
